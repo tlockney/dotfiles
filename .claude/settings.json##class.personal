@@ -13,7 +13,6 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "PermissionRequest": [
       {
@@ -44,6 +43,15 @@
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/inject-project-context.ts"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -83,7 +91,9 @@
     "superpowers@claude-plugins-official": false,
     "typescript-lsp@claude-plugins-official": true,
     "watch@claude-video": true,
-    "tlockney@tlockney-skills": true
+    "tlockney@tlockney-skills": true,
+    "cloudflare@cloudflare": true,
+    "xcode@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-video": {
@@ -109,6 +119,12 @@
         "source": "directory",
         "path": "/Users/tlockney/src/personal/agent-skills"
       }
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
     }
   },
   "alwaysThinkingEnabled": true,
@@ -120,6 +136,35 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Public — tlockney/cdp-kernel (github.com)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (default); no branch protection rules or rulesets listed on tlockney/cdp-kernel — treat as unprotected",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (tlockney/cdp-kernel) and its origin remote only (github.com:tlockney/cdp-kernel.git) — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (personal/hobby project — cdp-kernel)",
+      "**Trusted repo**: /Volumes/Secondary/src/personal/cdp-kernel (origin: github.com:tlockney/cdp-kernel.git) — public repo; only this repo's own work should be pushed there, confidential material should not be committed regardless of visibility",
+      "**Org-specific CLIs**: None configured",
+      "routine actions under tlockney/ prefix on github.com (own repos: cdp-kernel, agent-skills) may be treated as low-friction, but still subject to Trusted repo scoping above"
+    ]
+  },
   "voiceEnabled": true,
   "feedbackSurveyState": {
     "lastShownTime": 1754111802128

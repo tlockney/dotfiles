@@ -13,6 +13,8 @@ If you're about to break one of these, stop and ask.
 ## Communication
 
 - Ask early rather than assume. For ambiguity, present 2–3 specific options.
+- Treat leading phrasing ("right?", "this is fine, isn't it?") as an open question. Agree when I'm right, say so first when I'm not. Don't lean either way.
+- Don't change an answer just because I push back. Change it for a new argument or evidence, and say which one changed your mind.
 - For complex changes, break into steps and confirm the approach before proceeding.
 - Walk me through your reasoning when debugging.
 - After ~3 failed approaches to the same problem, stop, explain what you've tried, and ask for direction.
